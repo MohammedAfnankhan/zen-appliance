@@ -1,0 +1,3 @@
+- [ ] Add a cohesive set of appliance-repair photos and improve the interactive, mobile-first presentation.
+- [ ] Make booking records and two-per-slot availability shared, validated, and persistent while preserving WhatsApp and Sheets delivery.
+- [ ] Verify desktop/mobile rendering, the booking flow, build diagnostics, and routine package update.
