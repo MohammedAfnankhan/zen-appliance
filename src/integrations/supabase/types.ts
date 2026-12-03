@@ -14,13 +14,79 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      rapidrepair_bookings: {
+        Row: {
+          address: string
+          appliance: string
+          created_at: string
+          customer_name: string
+          customer_phone: string
+          express: boolean
+          id: string
+          landmark: string
+          latitude: number | null
+          longitude: number | null
+          problems: string[]
+          reference: string
+          service_date: string
+          time_slot: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          appliance: string
+          created_at?: string
+          customer_name: string
+          customer_phone: string
+          express?: boolean
+          id?: string
+          landmark?: string
+          latitude?: number | null
+          longitude?: number | null
+          problems?: string[]
+          reference: string
+          service_date: string
+          time_slot: string
+        }
+        Update: {
+          address?: string
+          appliance?: string
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string
+          express?: boolean
+          id?: string
+          landmark?: string
+          latitude?: number | null
+          longitude?: number | null
+          problems?: string[]
+          reference?: string
+          service_date?: string
+          time_slot?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      reserve_rapidrepair_booking: {
+        Args: {
+          p_address: string
+          p_appliance: string
+          p_express: boolean
+          p_landmark: string
+          p_latitude: number
+          p_longitude: number
+          p_name: string
+          p_phone: string
+          p_problems: string[]
+          p_service_date: string
+          p_time_slot: string
+        }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
