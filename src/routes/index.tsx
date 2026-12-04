@@ -27,6 +27,8 @@ export const Route = createFileRoute("/")({
         content:
           "Doorstep AC, washing machine and air cooler repair in Mysuru. 30-day warranty, genuine parts, 60-min emergency service.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -84,12 +86,13 @@ function Index() {
     <div className="min-h-screen bg-background font-sans">
       <Header />
       <Hero area={area} detecting={detecting} onDetect={detect} />
-      <Services
-        onPick={(appliance, service) => {
-          setPreset({ appliance, service });
-          document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
-        }}
-      />
+      <Services onPick={(appliance, service) => {
+        setPreset({ appliance, service });
+        const bookingSection = document.getElementById("book");
+        if (!bookingSection) return;
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        bookingSection.scrollIntoView({ behavior, block: "start" });
+      }} />
       <Booking
         preset={preset}
         area={area}

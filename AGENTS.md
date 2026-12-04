@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep public booking details private behind TanStack Start server functions, and enforce slot capacity atomically in the database so concurrent visitors cannot overbook.
