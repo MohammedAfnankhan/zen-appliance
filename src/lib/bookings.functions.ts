@@ -71,18 +71,8 @@ export const reserveServiceBooking = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => bookingSchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: result, error } = await supabaseAdmin.rpc("reserve_rapidrepair_booking", {
-      p_name: data.name,
-      p_phone: data.phone,
-      p_address: data.address,
-      p_landmark: data.landmark,
-      p_appliance: data.appliance,
-      p_problems: data.problems,
-      p_service_date: data.date,
-      p_time_slot: data.slot,
-      p_express: data.express,
-      p_latitude: data.latitude,
-      p_longitude: data.longitude,
+    const { data: result, error } = await supabaseAdmin.rpc("reserve_rapidrepair_booking_request", {
+      p_booking: data,
     });
 
     if (error) {

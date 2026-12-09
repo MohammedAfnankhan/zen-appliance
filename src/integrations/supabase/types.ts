@@ -87,6 +87,10 @@ export type Database = {
         }
         Returns: Json
       }
+      reserve_rapidrepair_booking_request: {
+        Args: { p_booking: Json }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
